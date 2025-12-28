@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./style.css" rel="stylesheet" />
+    <title>أرياز | تواصل معنا</title>
+<link rel="icon" type="image/webp" href="../img/ابيض.png" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Cairo", "ui-sans-serif", "system-ui"] },
+            colors: { brandAmber: "#d79a2f", brandBlue: "#1f3c88" },
+          },
+        },
+      };
+    </script>
+
+
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body class="bg-gray-900 text-gray-100">
+    <!-- Header -->
+    <header class="bg-gray-900 py-5 shadow-md">
+      <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <img src="../img/ابيض.png" alt="ارياز" class="h-14 sm:h-16" />
+        <nav class="hidden md:flex gap-6 text-gray-200 text-sm sm:text-base">
+          <a href="../dist/index.html" class="hover:text-white transition">الرئيسية</a>
+          <a href="../dist/projects.html" class="hover:text-white transition"
+            >المشاريع</a
+          >
+          <a href="../dist/index.html#why-arayz" class="hover:text-white transition"
+            >لماذا  ارياز</a
+          >
+          <a href="../dist/index.html#testimonials" class="hover:text-white transition"
+            >عملائنا</a
+          >
+
+        <button id="menuBtn" class="md:hidden text-gray-200 text-2xl">☰</button>
+      </div>
+    </header>
+
+
+    <section class="bg-[url('../img/bG.jpg')] bg-cover bg-center relative">
+      <div class="bg-black/60 absolute inset-0"></div>
+      <div class="relative max-w-7xl mx-auto px-6 py-20 sm:py-32 text-right">
+        <h1
+          class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-3 sm:mb-4"
+        >
+          تواصل معنا
+        </h1>
+        <p class="text-gray-300 text-sm sm:text-lg md:text-xl">
+          نسعد باستقبال استفساراتكم وملاحظاتكم. فريقنا جاهز لخدمتكم.
+        </p>
+      </div>
+    </section>
+
+
+    <section class="py-16 sm:py-28">
+      <div
+        class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12"
+      >
+
+        <div class="space-y-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brandBlue">
+            معلومات الاتصال
+          </h2>
+          <p class="text-gray-300 text-sm sm:text-base">
+            تواصل معنا عبر الهاتف، البريد الإلكتروني أو زيارتنا شخصيًا.
+          </p>
+          <div class="space-y-3 text-sm sm:text-base">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-phone-alt text-brandAmber"></i>
+              <span>الهاتف: 800 124 0884</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fas fa-envelope text-brandAmber"></i>
+              <span>البريد: info@arayz.sa</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fas fa-map-marker-alt text-brandAmber"></i>
+              <span>المملكة العربية السعودية، الرياض</span>
+            </div>
+          </div>
+          <div class="flex gap-4 mt-4 sm:mt-6 text-lg sm:text-xl">
+            <a href="#" class="text-gray-300 hover:text-white transition"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="text-gray-300 hover:text-white transition"
+              ><i class="fab fa-twitter"></i
+            ></a>
+            <a href="#" class="text-gray-300 hover:text-white transition"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+
+
+        <div>
+          <h2
+            class="text-2xl sm:text-3xl font-extrabold text-brandBlue mb-4 sm:mb-6"
+          >
+            أرسل لنا رسالة
+          </h2>
+          <form
+            id="contactForm"
+            class="space-y-4 bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-lg"
+          >
+            <div>
+              <label class="block mb-1 text-sm sm:text-base"
+                >الاسم الكامل</label
+              >
+              <input
+                type="text"
+                id="name"
+                class="w-full px-4 py-2 rounded-md bg-gray-700 border border-gray-600 focus:border-brandBlue focus:outline-none text-sm sm:text-base"
+                placeholder="أدخل اسمك"
+                required
+              />
+            </div>
+            <div>
+              <label class="block mb-1 text-sm sm:text-base"
+                >البريد الإلكتروني</label
+              >
+              <input
+                type="email"
+                id="email"
+                class="w-full px-4 py-2 rounded-md bg-gray-700 border border-gray-600 focus:border-brandBlue focus:outline-none text-sm sm:text-base"
+                placeholder="example@mail.com"
+                required
+              />
+            </div>
+            <div>
+              <label class="block mb-1 text-sm sm:text-base">الرسالة</label>
+              <textarea
+                id="message"
+                class="w-full px-4 py-2 rounded-md bg-gray-700 border border-gray-600 focus:border-brandBlue focus:outline-none text-sm sm:text-base"
+                rows="5"
+                placeholder="اكتب رسالتك هنا"
+                required
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="bg-blue-950 text-white px-6 py-3 rounded-md font-semibold w-full sm:w-auto hover:scale-105 transition"
+            >
+              إرسال
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2
+          class="text-2xl sm:text-3xl font-extrabold text-brandBlue mb-4 sm:mb-6"
+        >
+          موقعنا على الخريطة
+        </h2>
+        <div class="w-full h-72 sm:h-96 rounded-2xl overflow-hidden shadow-lg">
+          <iframe
+            class="w-full h-full"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.123456!2d46.675!3d24.7136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f08!2sRiyadh!5e0!3m2!1sar!2ssa!4v1234567890"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+    <footer class="py-12 sm:py-16 bg-gray-900 text-gray-300 mt-12">
+      <div
+        class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"
+      >
+        <div>
+          <h3 class="font-bold text-lg mb-3">أرايز</h3>
+          <p class="text-sm sm:text-base">
+            شركة تطوير عقاري رائدة في المملكة العربية السعودية، تقدم مشاريع
+            سكنية مبتكرة وفاخرة.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-3">روابط سريعة</h3>
+          <ul class="space-y-2 text-sm sm:text-base">
+            <li>
+              <a href="../index.html#projects" class="hover:text-white transition"
+                >المشاريع</a
+              >
+            </li>
+            <li>
+              <a
+                href="../index.html#why-arayz"
+                class="hover:text-white transition"
+                >لماذا أرياز</a
+              >
+            </li>
+            <li>
+              <a
+                href="../index.html#testimonials"
+                class="hover:text-white transition"
+                >عملائنا</a
+              >
+            </li>
+            <li>
+              <a href="../dist/Contact us.html" class="hover:text-white transition font-bold"
+                >تواصل معنا</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-3">تواصل معنا</h3>
+          <p class="text-sm sm:text-base">الهاتف: 800 124 0884</p>
+          <p class="text-sm sm:text-base">البريد: info@arayz.sa</p>
+          <div class="flex gap-4 mt-4 text-lg sm:text-xl">
+            <a href="#" class="hover:text-white transition"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" class="hover:text-white transition"
+              ><i class="fab fa-twitter"></i
+            ></a>
+            <a href="#" class="hover:text-white transition"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-8 text-gray-500 text-sm sm:text-base">
+        © 2025 شركة أرايز. جميع الحقوق محفوظة.
+      </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+      (function () {
+        emailjs.init("K0RGobxQUBTcFf-dx"); // استبدل بـ Public Key الخاص بك
+      })();
+
+      const contactForm = document.getElementById("contactForm");
+
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+
+        emailjs
+          .send("service_a1p1lne", "template_pe9lqf8", {
+            from_name: name,
+            from_email: email,
+            message: message,
+          })
+          .then(
+            function (response) {
+              alert("تم إرسال رسالتك بنجاح!");
+              contactForm.reset();
+            },
+            function (error) {
+              alert("حدث خطأ، حاول مرة أخرى.");
+              console.error(error);
+            }
+          );
+      });
+    </script>
+  </body>
+</html>

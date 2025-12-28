@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/webp" href="../img/ابيض.png" />
+    <link href="./style.css" rel="stylesheet" />
+    <title>أرياز | مشاريعنا المتقدمة</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Cairo", "ui-sans-serif", "system-ui"] },
+            colors: { brandAmber: "#d79a2f", brandBlue: "#1f3c88" },
+          },
+        },
+      };
+    </script>
+
+    <!-- FontAwesome -->
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body class="bg-gray-900 text-gray-100">
+    <!-- Header -->
+    <header class="bg-gray-900 py-5 shadow-md">
+      <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <img src="../img/ابيض.png" alt="أرياز" class="h-14 sm:h-16" />
+        <nav class="hidden md:flex gap-6 text-gray-200 text-sm sm:text-base">
+          <a href="../dist/index.html" class="hover:text-white transition"
+            >الرئيسية</a
+          >
+          <a
+            href="../dist/projects.html"
+            class="hover:text-white transition font-bold"
+            >مشاريعنا</a
+          >
+          <a
+            href="../dist/index.html#why-arayz"
+            class="hover:text-white transition"
+            >لماذا ارياز</a
+          >
+          <a
+            href="../dist/index.html#testimonials"
+            class="hover:text-white transition"
+            >عملائنا</a
+          >
+          <a href="../dist/Contact us.html" class="hover:text-white transition"
+            >تواصل معنا</a
+          >
+        </nav>
+        <button id="menuBtn" class="md:hidden text-gray-200 text-2xl">☰</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="bg-[url('../img/bG.jpg')] bg-cover bg-center relative">
+      <div class="bg-black/60 absolute inset-0"></div>
+      <div class="relative max-w-7xl mx-auto px-6 py-20 sm:py-32 text-right">
+        <h1
+          class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-3 sm:mb-4"
+        >
+          مشاريعنا المتقدمة
+        </h1>
+        <p class="text-gray-300 text-sm sm:text-lg md:text-xl">
+          اكتشف أحدث مشاريعنا مع Carousel احترافي للصور.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <section class="py-8 sm:py-12 text-center">
+      <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-4">
+        <button
+          class="filter-btn bg-brandBlue text-white px-4 py-2 rounded-md hover:scale-105 transition"
+          data-filter="all"
+        >
+          الكل
+        </button>
+        <button
+          class="filter-btn bg-gray-700 text-gray-200 px-4 py-2 rounded-md hover:scale-105 transition"
+          data-filter="residential"
+        >
+          سكني
+        </button>
+        <button
+          class="filter-btn bg-gray-700 text-gray-200 px-4 py-2 rounded-md hover:scale-105 transition"
+          data-filter="commercial"
+        >
+          تجاري
+        </button>
+        <button
+          class="filter-btn bg-gray-700 text-gray-200 px-4 py-2 rounded-md hover:scale-105 transition"
+          data-filter="luxury"
+        >
+          فاخر
+        </button>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-12 sm:py-16">
+      <div
+        class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+        id="projectsGrid"
+      >
+        <!-- Project Example -->
+        <div
+          class="project-card bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:scale-105 transition transform"
+          data-category="residential"
+        >
+          <img
+            src="../img/صورة المشروع.png"
+            alt="مشروع سكني"
+            class="w-full h-64 object-cover"
+          />
+          <div class="p-6 text-right">
+            <h3 class="text-xl font-bold mb-2">مشروع سكني 1</h3>
+            <p class="text-gray-300 mb-4">وصف مختصر للمشروع السكني الأول.</p>
+            <button
+              class="open-modal bg-brandBlue text-white px-4 py-2 rounded-md hover:scale-105 transition"
+              data-title="مشروع سكني 1"
+              data-description="تفاصيل كاملة عن المشروع السكني 1"
+              data-images='["/img/صورة المشروع.png","/img/صورة المشروع2.png","/img/صورة المشروع3.png"]'
+            >
+              عرض التفاصيل
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal with Carousel & Dots -->
+    <div
+      id="projectModal"
+      class="fixed inset-0 bg-black/70 flex items-center justify-center hidden z-50 p-4"
+    >
+      <div class="bg-gray-900 rounded-2xl max-w-3xl w-full p-6 relative">
+        <button
+          id="closeModal"
+          class="absolute top-3 right-3 text-gray-200 text-2xl"
+        >
+          ✕
+        </button>
+
+        <div class="carousel relative">
+          <img
+            id="modalImage"
+            src=""
+            class="w-full h-64 object-cover rounded-lg mb-2 transition duration-500"
+            alt=""
+          />
+          <button
+            id="prevImg"
+            class="absolute top-1/2 right-3 transform -translate-y-1/2 text-white bg-gray-800/60 px-2 py-1 rounded hover:bg-gray-700"
+          >
+            ‹
+          </button>
+          <button
+            id="nextImg"
+            class="absolute top-1/2 left-3 transform -translate-y-1/2 text-white bg-gray-800/60 px-2 py-1 rounded hover:bg-gray-700"
+          >
+            ›
+          </button>
+          <div id="dotsContainer" class="flex justify-center gap-2 mt-2"></div>
+        </div>
+
+        <h3 id="modalTitle" class="text-2xl font-bold mb-2 text-white"></h3>
+        <p id="modalDescription" class="text-gray-300"></p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-300 pt-20 pb-8">
+      <div
+        class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12"
+      >
+        <div>
+          <img src="../img/ابيض.png" alt="أرايز" class="h-16 mb-6" />
+          <p class="text-sm leading-relaxed text-gray-400">
+            أرياز تقدم حلولاً مبتكرة في عالم العقارات والاستثمار، حيث يجتمع
+            الاحترافية مع الخبرة لتلبية احتياجات العملاء. تسعى الشركة لتحقيق
+            أحلام المستثمرين من خلال خدمات متكاملة في الوساطة وتطوير المشاريع.
+            اكتشف فرصاً استثمارية مميزة مع فريق ملتزم بتقديم أفضل النتائج،
+            والتوجه نحو مستقبل عقاري واستثماري مشرق.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-6 text-lg">روابط سريعة</h4>
+          <ul class="space-y-3 text-sm">
+            <li>
+              <a
+                href="../dist/projects.html"
+                class="hover:text-white transition"
+                >المشاريع</a
+              >
+            </li>
+            <li>
+              <a
+                href="../dist/index.html#why-arayz"
+                class="hover:text-white transition"
+                >لماذا =ارياز</a
+              >
+            </li>
+            <li>
+              <a
+                href="/dist/index.html#testimonials"
+                class="hover:text-white transition"
+                >آراء العملاء</a
+              >
+            </li>
+            <li>
+              <a
+                href="../dist/Contact us.html"
+                class="hover:text-white transition"
+                >تواصل معنا</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-6 text-lg">تواصل معنا</h4>
+          <ul class="space-y-4 text-sm text-gray-400">
+            <li>📍 المملكة العربية السعودية</li>
+            <li>📞 800 124 0884</li>
+            <li>✉️ info@arayz.com</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-6 text-lg">تابعنا</h4>
+          <div class="flex gap-4">
+            <a
+              href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-blue-900 transition"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a
+              href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-sky-500 transition"
+              ><i class="fab fa-twitter"></i
+            ></a>
+            <a
+              href="#"
+              class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-pink-600 transition"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              href="#"
+              alt="noopener noreferrer"
+              class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-blue-700 transition"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-16"></div>
+      <div
+        class="max-w-7xl mx-auto px-6 mt-6 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500 gap-4"
+      >
+        <p>© 2025 شركة أرايز. جميع الحقوق محفوظة.</p>
+        <div class="flex gap-6">
+          <a
+            href="../dist/privacy-policy.html"
+            class="hover:text-white transition"
+            >سياسة الخصوصية</a
+          >
+          <a
+            href="../dist/privacy-policy.html"
+            class="hover:text-white transition"
+            >الشروط والأحكام</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Filter Projects
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) =>
+            b.classList.replace("bg-brandBlue", "bg-gray-700")
+          );
+          btn.classList.replace("bg-gray-700", "bg-brandBlue");
+
+          const filter = btn.dataset.filter;
+          projectCards.forEach((card) => {
+            if (filter === "all" || card.dataset.category === filter) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // Modal & Carousel Logic
+      const openModalBtns = document.querySelectorAll(".open-modal");
+      const modal = document.getElementById("projectModal");
+      const closeModal = document.getElementById("closeModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDescription = document.getElementById("modalDescription");
+      const modalImage = document.getElementById("modalImage");
+      const prevBtn = document.getElementById("prevImg");
+      const nextBtn = document.getElementById("nextImg");
+      const dotsContainer = document.getElementById("dotsContainer");
+
+      let currentImages = [];
+      let currentIndex = 0;
+      let autoSlide;
+
+      // Open modal
+      openModalBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentImages = JSON.parse(btn.dataset.images);
+          currentIndex = 0;
+          updateModal();
+          modal.classList.remove("hidden");
+          startAutoSlide();
+        });
+      });
+
+      closeModal.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        stopAutoSlide();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        currentIndex =
+          (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateModal();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        updateModal();
+      });
+
+      // Update modal content
+      function updateModal() {
+        modalImage.src = currentImages[currentIndex];
+        // Dots
+        dotsContainer.innerHTML = "";
+        currentImages.forEach((img, idx) => {
+          const dot = document.createElement("span");
+          dot.className =
+            "w-3 h-3 rounded-full inline-block " +
+            (idx === currentIndex ? "bg-brandBlue" : "bg-gray-600");
+          dot.addEventListener("click", () => {
+            currentIndex = idx;
+            updateModal();
+            resetAutoSlide();
+          });
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      // Auto slide
+      function startAutoSlide() {
+        autoSlide = setInterval(() => {
+          currentIndex = (currentIndex + 1) % currentImages.length;
+          updateModal();
+        }, 3000);
+      }
+
+      function stopAutoSlide() {
+        clearInterval(autoSlide);
+      }
+
+      function resetAutoSlide() {
+        stopAutoSlide();
+        startAutoSlide();
+      }
+    </script>
+  </body>
+</html>
